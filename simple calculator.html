@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>calculator</title>
+        <style>
+            body{
+                text-align:center;
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            input{
+                width :250px;
+                height:30px;
+font-size: 20px;
+background-color:rgb(188, 215, 210);
+            }
+            button{
+                width:50px;
+                height:50px;
+                font-size: 20px;
+                margin:6px;
+                background-color: rgb(172, 167, 167);
+            }
+            .asdfghjkl{
+                background-color:rgb(0, 0, 0);
+                padding:10px;
+                border-radius: 20px;
+               width:300px;
+               margin:auto;
+            }
+            .but{
+                display:grid;
+                grid-template-columns:repeat( 4,60px);
+               margin-top: 10px;
+             
+               justify-content:center;
+            }
+            .operator{
+                background-color: orange;
+                color:rgb(91, 55, 21);
+            }
+            button:hover{
+                background-color: gray;
+                cursor:pointer;
+            }
+            .equal{
+    background:#28a745;
+    color:white;
+}
+
+.clear{
+    background:#dc3545;
+    color:white;
+}
+        </style>
+    </head>
+    <body>
+        <h2>simple calculator </h2>
+        <div class="asdfghjkl">
+       
+        <input type="text" id ="display">
+        <br>
+        <div class="but">
+        <button class="clear" onclick="cleardisplay()">C</button>
+        <button onclick="append('/')">/</button>
+        <button onclick="append('*')">*</button>
+        <button onclick="append('-')">-</button>
+    
+
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+      <button  class ="operator" onclick="append('+')">+</button>
+             
+
+      <button onclick="append('4')">4</button> 
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+              <br>
+                    
+     <button onclick="append('1')">1</button>  
+    <button onclick="append('3')">3</button>  
+    <button class="equal" onclick="calculate()">=</button>
+ <br>
+
+   <button onclick="append('0')">0</button>
+    </div>
+    </div>
+
+          <script>
+            function append(value)  {
+                document.getElementById("display").value +=value;
+            }
+            function cleardisplay(){
+                document.getElementById("display").value = ""
+            }
+           function calculate(){
+            let result=eval(document.getElementById("display").value);
+document.getElementById("display").value=result;
+            }
+          </script>                    
+
+    </body>
+</html>
